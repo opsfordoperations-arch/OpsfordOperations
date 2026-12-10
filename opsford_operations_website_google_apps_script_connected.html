@@ -1,0 +1,1701 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OPSFORD OPERATIONS | Connecting Clients. Supporting Engineers. Simplifying Operations.</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#183B5B',
+            navyDark: '#102940',
+            proBlue: '#2878B8',
+            proBlueHover: '#1E6299',
+            lightBlue: '#EAF1F7',
+            slateBody: '#1E293B',
+            slateMuted: '#475569',
+            slateBorder: '#CBD5E1'
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            body: ['Inter', '"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
+          },
+          boxShadow: {
+            card: '0 10px 30px -10px rgba(24, 59, 91, 0.08)',
+            cardHover: '0 20px 40px -12px rgba(24, 59, 91, 0.14)',
+            nav: '0 4px 20px -2px rgba(24, 59, 91, 0.06)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #1E293B;
+      background-color: #FFFFFF;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    @keyframes viewFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .page-view.active {
+      display: block;
+      animation: viewFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .page-view {
+      display: none;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #EAF1F7;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94A3B8;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #183B5B;
+    }
+  </style>
+
+  <!-- Configurable Endpoint Settings for Google Sheets (Apps Script Web App) or Webhook / Formspree -->
+  <script>
+    window.OPSFORD_CONFIG = {
+      // Google Apps Script Web App URL connected to log submissions to Google Sheets & email opsfordoperations@gmail.com
+      formEndpoint: 'https://script.google.com/macros/s/AKfycbxuLRddEhrhNElgq2znNAY5QVtkaOJAyb5LnuWBQm6YFc7QEYr8bVIQIxIPAVdPyS0o/exec',
+      recipientEmail: 'opsfordoperations@gmail.com',
+      // Set to 'apps-script' (or 'google-apps-script') for Google Apps Script Web Apps, or 'json' for standard JSON endpoints.
+      transportMode: 'apps-script',
+      fallbackEmail: 'opsfordoperations@gmail.com'
+    };
+  </script>
+</head>
+<body class="bg-white text-slateBody antialiased selection:bg-proBlue selection:text-white flex flex-col min-h-screen">
+
+  <!-- Reusable SVG Logo Helper Template (Faithful to White logo_2.jpeg) -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="hidden" aria-hidden="true">
+    <defs>
+      <linearGradient id="opsArrowSweep" x1="6%" y1="92%" x2="96%" y2="8%">
+        <stop offset="0%" stop-color="#1E6299" />
+        <stop offset="52%" stop-color="#2878B8" />
+        <stop offset="100%" stop-color="#1682EE" />
+      </linearGradient>
+      <linearGradient id="opsBarLeft" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#2878B8" />
+        <stop offset="100%" stop-color="#1E6299" />
+      </linearGradient>
+      <linearGradient id="opsBarMid" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#2878B8" />
+        <stop offset="100%" stop-color="#183B5B" />
+      </linearGradient>
+      <clipPath id="opsCircleInterior">
+        <circle cx="28" cy="28" r="16.2" />
+      </clipPath>
+    </defs>
+
+    <!-- Core Emblem Geometry: Deep Navy 'O' Ring + Ascending Bars + Sweeping Blue Arrow -->
+    <g id="ops-core-emblem">
+      <!-- Three ascending vertical bar columns rising from lower-right interior of the ring -->
+      <g clip-path="url(#opsCircleInterior)">
+        <!-- Short left column -->
+        <polygon points="21.5,46 21.5,35.8 25.4,33.9 25.4,46" fill="url(#opsBarLeft)" />
+        <!-- Medium middle column with depth split -->
+        <polygon points="26.8,46 26.8,32.2 28.8,31.2 28.8,46" fill="#2878B8" />
+        <polygon points="28.8,46 28.8,31.2 30.8,30.2 30.8,46" fill="#183B5B" />
+        <!-- Tallest right column with subtle light/dark depth split -->
+        <polygon points="32.2,46 32.2,24.2 34.6,25.5 34.6,46" fill="url(#opsBarMid)" />
+        <polygon points="34.6,46 34.6,25.5 37.0,26.8 37.0,46" fill="#102940" />
+      </g>
+
+      <!-- Bold deep navy (#183B5B) circular 'O' ring with diagonal pass-through break -->
+      <path d="M 45.2 16.4 A 20.6 20.6 0 1 0 47.8 36.4 L 41.2 34.1 A 13.8 13.8 0 1 1 39.4 20.6 Z" fill="#183B5B" />
+
+      <!-- Sweeping bright royal blue (#2878B8) upward-right growth arrow passing diagonally across the circle -->
+      <path d="M 6.8 42.2 C 7.2 34.2, 22.8 27.6, 44.6 13.8 L 41.2 9.4 L 54.4 7.6 L 50.4 20.5 L 47.4 16.9 C 26.6 30.3, 12.6 36.1, 13.4 43.2 C 10.8 43.0, 8.6 42.7, 6.8 42.2 Z" fill="url(#opsArrowSweep)" />
+    </g>
+
+    <!-- Full Brand Mark (Light Background Variant) -->
+    <g id="svg-logo-light">
+      <use href="#ops-core-emblem"></use>
+      <text x="60" y="26" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-weight="800" font-size="18.5" letter-spacing="1.4" fill="#183B5B">OPSFORD</text>
+      <text x="61" y="42" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-weight="600" font-size="10.5" letter-spacing="3.2" fill="#2878B8">OPERATIONS</text>
+    </g>
+
+    <!-- Full Brand Mark (Dark Background Variant) -->
+    <g id="svg-logo-dark">
+      <rect x="2" y="2" width="52" height="52" rx="13" fill="#FFFFFF" />
+      <use href="#ops-core-emblem"></use>
+      <text x="62" y="26" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-weight="800" font-size="18.5" letter-spacing="1.4" fill="#FFFFFF">OPSFORD</text>
+      <text x="63" y="42" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-weight="600" font-size="10.5" letter-spacing="3.2" fill="#7DD3FC">OPERATIONS</text>
+    </g>
+
+    <!-- Icon-Only Emblem -->
+    <g id="svg-emblem">
+      <use href="#ops-core-emblem"></use>
+    </g>
+  </svg>
+
+  <!-- Sticky Navigation Header with Inline SVG Logo Mark -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-nav">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo -->
+        <button type="button" data-nav="home" class="flex items-center gap-3 text-left group focus:outline-none" aria-label="OPSFORD OPERATIONS Home">
+          <svg viewBox="0 0 230 56" class="h-12 sm:h-13 w-auto" role="img" aria-label="OPSFORD OPERATIONS Logo">
+            <use href="#svg-logo-light"></use>
+          </svg>
+        </button>
+
+        <!-- Desktop Navigation Links (Exact 6 Tabs) -->
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-1">
+          <button type="button" data-nav="home" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold text-slateBody hover:text-navy hover:bg-lightBlue/70 transition">Home</button>
+          <button type="button" data-nav="find-engineer" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold text-slateBody hover:text-navy hover:bg-lightBlue/70 transition">Find an Engineer</button>
+          <button type="button" data-nav="join-network" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold text-slateBody hover:text-navy hover:bg-lightBlue/70 transition">Engineers</button>
+          <button type="button" data-nav="admin-support" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold text-slateBody hover:text-navy hover:bg-lightBlue/70 transition">Admin Support</button>
+          <button type="button" data-nav="how-it-works" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold text-slateBody hover:text-navy hover:bg-lightBlue/70 transition">How It Works</button>
+          <button type="button" data-nav="contact" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold text-slateBody hover:text-navy hover:bg-lightBlue/70 transition">Contact Us</button>
+        </nav>
+
+        <!-- Quick Action CTA + Mobile Menu Button -->
+        <div class="flex items-center gap-2.5">
+          <button type="button" data-nav="admin-support" data-trial-trigger="true" class="hidden sm:inline-flex items-center gap-2 bg-proBlue hover:bg-proBlueHover text-white font-semibold text-xs lg:text-sm px-4 py-2.5 rounded-xl shadow-sm transition">
+            <span>Start 7-Day Free Trial</span>
+          </button>
+
+          <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false" class="lg:hidden p-2.5 rounded-xl border border-slate-200 text-navy hover:bg-lightBlue transition">
+            <svg id="hamburger-icon" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-6 space-y-1.5 shadow-lg">
+      <button type="button" data-nav="home" class="mobile-nav-link w-full text-left px-4 py-3 rounded-xl font-semibold text-navy hover:bg-lightBlue transition">Home</button>
+      <button type="button" data-nav="find-engineer" class="mobile-nav-link w-full text-left px-4 py-3 rounded-xl font-semibold text-navy hover:bg-lightBlue transition">Find an Engineer</button>
+      <button type="button" data-nav="join-network" class="mobile-nav-link w-full text-left px-4 py-3 rounded-xl font-semibold text-navy hover:bg-lightBlue transition">Engineers</button>
+      <button type="button" data-nav="admin-support" class="mobile-nav-link w-full text-left px-4 py-3 rounded-xl font-semibold text-navy hover:bg-lightBlue transition">Admin Support</button>
+      <button type="button" data-nav="how-it-works" class="mobile-nav-link w-full text-left px-4 py-3 rounded-xl font-semibold text-navy hover:bg-lightBlue transition">How It Works</button>
+      <button type="button" data-nav="contact" class="mobile-nav-link w-full text-left px-4 py-3 rounded-xl font-semibold text-navy hover:bg-lightBlue transition">Contact Us</button>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-grow">
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: HOME (ADMIN SUPPORT FIRST, THEN CONNECTING CLIENTS)          -->
+    <!-- ===================================================================== -->
+    <section id="view-home" class="page-view active">
+      <!-- 1. LEAD SECTION: YOUR ADMIN. OUR RESPONSIBILITY. MORE TIME FOR YOUR WORK. -->
+      <div class="bg-gradient-to-br from-navy via-navy to-proBlue text-white py-14 lg:py-20 border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-5">
+              <div class="inline-flex items-center gap-2 bg-white/15 border border-white/20 text-white px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold">
+                <span>Email Management &amp; Admin Support &bull; 7-Day Free Trial (No Upfront Payment)</span>
+              </div>
+
+              <h1 class="font-heading text-3xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight leading-[1.12]">
+                Your Admin. Our Responsibility. More Time for Your Work.
+              </h1>
+
+              <p class="text-base sm:text-lg text-slate-100 leading-relaxed max-w-2xl">
+                Connecting Clients. Supporting Engineers. Simplifying Operations. We manage work emails, customer enquiries, bookings, confirmations, rescheduling, and daily diary planning based on your availability and agreed standard costings—without requiring approval for every routine booking within agreed scheduling authority.
+              </p>
+
+              <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3.5 pt-2">
+                <button type="button" data-nav="admin-support" data-trial-trigger="true" class="bg-white hover:bg-lightBlue text-navy font-extrabold px-6 py-3.5 rounded-xl shadow-md transition text-sm sm:text-base text-center">
+                  Start Your 7-Day Free Trial
+                </button>
+                <button type="button" data-nav="admin-support" class="bg-proBlue hover:bg-proBlueHover text-white border border-white/25 font-bold px-6 py-3.5 rounded-xl shadow-sm transition text-sm sm:text-base text-center">
+                  Compare £250 &amp; £350 Packages
+                </button>
+                <button type="button" data-nav="join-network" class="bg-navyDark/80 hover:bg-navyDark text-sky-200 border border-white/20 font-bold px-5 py-3.5 rounded-xl transition text-sm sm:text-base text-center">
+                  Join Our Engineer Network
+                </button>
+              </div>
+
+              <p class="text-xs text-sky-100/90 pt-1">
+                Mon–Fri support (up to 8 hrs/weekday) &bull; No weekend support &bull; No telephone support &bull; Monthly in advance after trial.
+              </p>
+            </div>
+
+            <!-- Compact Package Summary Cards on Home -->
+            <div class="lg:col-span-5 grid sm:grid-cols-2 lg:grid-cols-1 gap-4">
+              <div class="bg-white text-slateBody rounded-2xl p-5 shadow-card border border-slate-200">
+                <div class="flex items-baseline justify-between gap-2">
+                  <div>
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-proBlue">Basic Package</span>
+                    <h2 class="font-heading text-lg font-extrabold text-navy">BASIC ADMIN SUPPORT</h2>
+                  </div>
+                  <div class="text-right">
+                    <span class="font-heading text-2xl font-extrabold text-proBlue">&pound;250</span>
+                    <span class="block text-[11px] font-bold text-slateMuted uppercase">Per Month</span>
+                  </div>
+                </div>
+                <p class="text-xs text-slateMuted mt-2 leading-relaxed">
+                  Email management, customer enquiry handling, bookings, confirmations, rescheduling, daily diary &amp; schedule management, and customer updates.
+                </p>
+              </div>
+
+              <div class="bg-lightBlue text-slateBody rounded-2xl p-5 shadow-card border-2 border-white">
+                <div class="flex items-baseline justify-between gap-2">
+                  <div>
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-navy">Everything in Basic +</span>
+                    <h2 class="font-heading text-lg font-extrabold text-navy">COMPLETE ADMIN SUPPORT</h2>
+                  </div>
+                  <div class="text-right">
+                    <span class="font-heading text-2xl font-extrabold text-navy">&pound;350</span>
+                    <span class="block text-[11px] font-bold text-slateMuted uppercase">Per Month</span>
+                  </div>
+                </div>
+                <p class="text-xs text-slateBody mt-2 leading-relaxed">
+                  Invoice preparation &amp; administration, payment tracking, outstanding payment follow-ups, and route planning &amp; optimisation.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. SECOND SECTION: CONNECTING CLIENTS (DIRECT CUSTOMERS + COMPACT B2B BLOCK) -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-8">
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-card">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="space-y-2 max-w-3xl">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-proBlue">Connecting Clients</span>
+              <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-navy">
+                Connecting Clients. Supporting Engineers.
+              </h2>
+              <p class="text-sm sm:text-base text-slateMuted leading-relaxed">
+                Your gateway to reliable gas and plumbing services, engineer opportunities and professional administrative support. For direct customers needing an engineer for boiler breakdowns, plumbing breakdowns, boiler servicing, or boiler service and CP12 / Gas Safety Certificates, we match based on location, job requirements, qualifications, and availability.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-3 shrink-0">
+              <button type="button" data-nav="find-engineer" class="bg-proBlue hover:bg-proBlueHover text-white font-bold px-5 py-3 rounded-xl shadow-sm transition text-sm">
+                Find an Engineer
+              </button>
+              <button type="button" data-nav="join-network" class="bg-navy hover:bg-navyDark text-white font-bold px-5 py-3 rounded-xl transition text-sm">
+                Join Our Engineer Network
+              </button>
+            </div>
+          </div>
+
+          <!-- Concise B2B Block: NEED AN ENGINEER FOR YOUR CUSTOMER'S JOB? -->
+          <div id="b2b-job-coverage-section" class="mt-7 pt-6 border-t border-slate-200 bg-lightBlue/70 rounded-xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-5">
+            <div class="space-y-1 max-w-2xl">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-navy">
+                NEED AN ENGINEER FOR YOUR CUSTOMER&rsquo;S JOB?
+              </div>
+              <div class="font-heading text-lg sm:text-xl font-bold text-navy">
+                Your Customers. Their Requirements. Our Engineer Network.
+              </div>
+              <p class="text-xs sm:text-sm text-slateBody leading-relaxed">
+                Engineer sourcing, job matching, and job coordination for businesses, letting agents, property managers, and contractors needing suitable local engineers for customer jobs.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2.5 shrink-0">
+              <button type="button" data-b2b-request="true" class="bg-proBlue hover:bg-proBlueHover text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm transition">
+                REQUEST AN ENGINEER
+              </button>
+              <button type="button" data-b2b-partner="true" class="bg-navy hover:bg-navyDark text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm transition">
+                DISCUSS BUSINESS PARTNERSHIP
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: FIND AN ENGINEER (CUSTOMERS + COMPACT B2B CUSTOMER JOB COVERAGE) -->
+    <!-- ===================================================================== -->
+    <section id="view-find-engineer" class="page-view">
+      <div class="bg-navy text-white py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-3xl">
+            <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-sky-200 text-xs font-bold uppercase tracking-wider mb-3">
+              Service A &bull; Customers &amp; Business Job Coverage
+            </span>
+            <h1 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
+              Find a Suitable Gas or Plumbing Engineer
+            </h1>
+            <p class="text-slate-200 text-base sm:text-lg mt-4 leading-relaxed">
+              Tell us what you need and where the property is located. Opsford Operations identifies a suitable engineer based on location, job requirements, qualifications, and availability.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-12">
+        <!-- Covered Jobs & Process + Customer Enquiry Form -->
+        <div class="grid lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-5 space-y-6">
+            <div class="bg-lightBlue/70 border border-slate-200 rounded-2xl p-6">
+              <h2 class="font-heading text-xl font-bold text-navy mb-3">Types of Jobs We Help Arrange</h2>
+              <ul class="space-y-2.5 text-sm text-slateBody">
+                <li class="flex items-start gap-2.5"><span class="text-proBlue font-bold">&#10003;</span><span>Boiler breakdown repairs</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-proBlue font-bold">&#10003;</span><span>Plumbing breakdown repairs</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-proBlue font-bold">&#10003;</span><span>Boiler servicing</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-proBlue font-bold">&#10003;</span><span>Boiler service and CP12 / Gas Safety Certificate</span></li>
+              </ul>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-card">
+              <h2 class="font-heading text-xl font-bold text-navy mb-3">How the Customer Process Works</h2>
+              <ol class="space-y-3 text-sm text-slateBody">
+                <li class="flex gap-3"><span class="w-6 h-6 rounded-full bg-navy text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span><span>Submit your service enquiry with property location and job details.</span></li>
+                <li class="flex gap-3"><span class="w-6 h-6 rounded-full bg-navy text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span><span>Opsford reviews the job requirements and location.</span></li>
+                <li class="flex gap-3"><span class="w-6 h-6 rounded-full bg-navy text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span><span>We identify a suitable engineer based on qualifications, area, and availability.</span></li>
+                <li class="flex gap-3"><span class="w-6 h-6 rounded-full bg-navy text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">4</span><span>We coordinate the enquiry and connect you with the appropriate engineer.</span></li>
+                <li class="flex gap-3"><span class="w-6 h-6 rounded-full bg-navy text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">5</span><span>The engineer attends and carries out the agreed work.</span></li>
+              </ol>
+            </div>
+
+            <!-- Inline SVG Visual Card: Engineer Matching & Boiler / Gas Safety Visual -->
+            <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-card">
+              <svg viewBox="0 0 420 155" class="w-full h-auto rounded-xl" role="img" aria-label="Gas and Plumbing Engineer Matching Diagram">
+                <rect width="420" height="155" rx="12" fill="#EAF1F7" />
+                <rect x="16" y="16" width="122" height="123" rx="10" fill="#FFFFFF" stroke="#CBD5E1" />
+                <text x="28" y="38" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="11" fill="#183B5B">1. ENQUIRY</text>
+                <text x="28" y="56" font-family="Inter, sans-serif" font-size="10" fill="#475569">&bull; Boiler breakdown</text>
+                <text x="28" y="72" font-family="Inter, sans-serif" font-size="10" fill="#475569">&bull; Plumbing repair</text>
+                <text x="28" y="88" font-family="Inter, sans-serif" font-size="10" fill="#475569">&bull; Boiler service</text>
+                <text x="28" y="104" font-family="Inter, sans-serif" font-size="10" fill="#475569">&bull; CP12 / Gas Safety</text>
+
+                <path d="M144 77 L158 77" stroke="#2878B8" stroke-width="2.5" stroke-linecap="round" />
+                <polygon points="158,72 166,77 158,82" fill="#2878B8" />
+
+                <rect x="170" y="16" width="124" height="123" rx="10" fill="#183B5B" />
+                <text x="182" y="38" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="11" fill="#7DD3FC">2. MATCHING</text>
+                <text x="182" y="58" font-family="Inter, sans-serif" font-size="10" fill="#FFFFFF">Location &amp; postcode</text>
+                <text x="182" y="75" font-family="Inter, sans-serif" font-size="10" fill="#FFFFFF">Job requirements</text>
+                <text x="182" y="92" font-family="Inter, sans-serif" font-size="10" fill="#FFFFFF">Qualifications</text>
+                <text x="182" y="109" font-family="Inter, sans-serif" font-size="10" fill="#FFFFFF">Availability</text>
+
+                <path d="M300 77 L314 77" stroke="#2878B8" stroke-width="2.5" stroke-linecap="round" />
+                <polygon points="314,72 322,77 314,82" fill="#2878B8" />
+
+                <rect x="326" y="16" width="78" height="123" rx="10" fill="#FFFFFF" stroke="#2878B8" stroke-width="1.5" />
+                <text x="336" y="38" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="10.5" fill="#2878B8">3. ENGINEER</text>
+                <rect x="345" y="52" width="40" height="48" rx="6" fill="#EAF1F7" stroke="#183B5B" stroke-width="1.5" />
+                <circle cx="365" cy="70" r="7" fill="none" stroke="#2878B8" stroke-width="2" />
+                <line x1="354" y1="88" x2="376" y2="88" stroke="#183B5B" stroke-width="2" stroke-linecap="round" />
+                <text x="335" y="118" font-family="Inter, sans-serif" font-weight="600" font-size="9.5" fill="#183B5B">Coordinated</text>
+                <text x="342" y="130" font-family="Inter, sans-serif" font-weight="600" font-size="9.5" fill="#183B5B">Attendance</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-card">
+              <h2 class="font-heading text-2xl font-bold text-navy">Customer Enquiry Form</h2>
+              <p class="text-sm text-slateMuted mt-1 mb-6">
+                Complete the details below and Opsford Operations will review your request to identify a suitable local engineer.
+              </p>
+
+              <form id="customer-enquiry-form" class="space-y-5" novalidate>
+                <div class="grid sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="cust-name" class="block text-sm font-semibold text-navy mb-1.5">Full Name *</label>
+                    <input id="cust-name" name="name" type="text" required placeholder="e.g. Sarah Jenkins" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-slateBody focus:border-proBlue focus:ring-2 focus:ring-proBlue/20 outline-none transition" />
+                  </div>
+                  <div>
+                    <label for="cust-phone" class="block text-sm font-semibold text-navy mb-1.5">Phone Number *</label>
+                    <input id="cust-phone" name="phone" type="tel" required placeholder="e.g. 07700 900123" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-slateBody focus:border-proBlue focus:ring-2 focus:ring-proBlue/20 outline-none transition" />
+                  </div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="cust-email" class="block text-sm font-semibold text-navy mb-1.5">Email Address *</label>
+                    <input id="cust-email" name="email" type="email" required placeholder="sarah@example.co.uk" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-slateBody focus:border-proBlue focus:ring-2 focus:ring-proBlue/20 outline-none transition" />
+                  </div>
+                  <div>
+                    <label for="cust-postcode" class="block text-sm font-semibold text-navy mb-1.5">Location / Postcode *</label>
+                    <input id="cust-postcode" name="postcode" type="text" required placeholder="e.g. SW1A 1AA or Bristol BS8" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-slateBody focus:border-proBlue focus:ring-2 focus:ring-proBlue/20 outline-none transition" />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="cust-service" class="block text-sm font-semibold text-navy mb-1.5">Service Required *</label>
+                  <select id="cust-service" name="service" required class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-slateBody bg-white focus:border-proBlue focus:ring-2 focus:ring-proBlue/20 outline-none transition">
+                    <option value="">Select a service...</option>
+                    <option value="Boiler breakdown repairs">Boiler breakdown repairs</option>
+                    <option value="Plumbing breakdown repairs">Plumbing breakdown repairs</option>
+                    <option value="Boiler servicing">Boiler servicing</option>
+                    <option value="Boiler service and CP12 / Gas Safety Certificate">Boiler service and CP12 / Gas Safety Certificate</option>
+                    <option value="Other gas or plumbing enquiry">Other gas or plumbing enquiry</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="cust-details" class="block text-sm font-semibold text-navy mb-1.5">Job Details &amp; Preferred Timing *</label>
+                  <textarea id="cust-details" name="details" rows="4" required placeholder="Describe the issue, appliance/plumbing details, property type, and preferred days or times..." class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-slateBody focus:border-proBlue focus:ring-2 focus:ring-proBlue/20 outline-none transition"></textarea>
+                </div>
+
+                <div id="customer-form-error" class="hidden rounded-xl bg-red-50 border border-red-200 text-red-700 px-4 py-3 text-sm font-medium"></div>
+
+                <button type="submit" data-submit-label="Submit Service Enquiry" class="w-full bg-proBlue hover:bg-proBlueHover text-white font-bold py-3.5 px-6 rounded-xl shadow-md transition text-base disabled:opacity-60">
+                  Submit Service Enquiry
+                </button>
+              </form>
+
+              <div id="customer-form-success" class="hidden mt-6 rounded-2xl bg-lightBlue border border-proBlue/40 p-6">
+                <div class="flex items-start gap-3.5">
+                  <div class="w-9 h-9 rounded-full bg-proBlue text-white flex items-center justify-center font-bold shrink-0">&#10003;</div>
+                  <div class="flex-grow">
+                    <h3 class="font-heading font-bold text-navy text-lg">Customer Enquiry Received</h3>
+                    <p id="customer-confirmation-text" class="text-sm text-slateBody mt-1 leading-relaxed"></p>
+                    <p id="customer-sync-status" class="text-xs font-semibold text-navy mt-2"></p>
+                    <div class="mt-4 flex flex-wrap items-center gap-3">
+                      <button type="button" onclick="copyLastSubmissionSummary('customer')" class="bg-white hover:bg-navy text-navy hover:text-white border border-navy/30 text-xs font-bold px-3.5 py-2 rounded-lg transition">
+                        Copy Summary
+                      </button>
+                      <a id="customer-mailto-link" href="mailto:opsfordoperations@gmail.com" class="bg-proBlue hover:bg-proBlueHover text-white text-xs font-bold px-3.5 py-2 rounded-lg transition">
+                        Open in Email Client
+                      </a>
+                      <button type="button" onclick="resetFormState('customer-enquiry-form', 'customer-form-success')" class="text-xs font-bold uppercase tracking-wider text-proBlue hover:text-navy underline ml-auto">
+                        Submit Another Enquiry
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Compact B2B Section: NEED AN ENGINEER FOR YOUR CUSTOMER'S JOB? -->
+        <div id="b2b-job-coverage-section" class="bg-lightBlue/70 border border-slate-200 rounded-2xl p-6 sm:p-8">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-5 border-b border-slate-200">
+            <div class="space-y-1.5 max-w-3xl">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-navy">
+                NEED AN ENGINEER FOR YOUR CUSTOMER&rsquo;S JOB?
+              </div>
+              <h2 class="font-heading text-2xl font-extrabold text-navy">
+                Your Customers. Their Requirements. Our Engineer Network.
+              </h2>
+              <p class="text-sm text-slateBody leading-relaxed">
+                For plumbing/heating companies, letting agents, property managers, facilities managers, and contractors needing engineer sourcing, job matching, job coordination, or extra coverage for boiler/plumbing breakdowns, boiler servicing, and CP12 / Gas Safety Certificates.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-3 shrink-0">
+              <button type="button" onclick="openB2BForm('REQUEST AN ENGINEER')" class="bg-proBlue hover:bg-proBlueHover text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm transition">
+                REQUEST AN ENGINEER
+              </button>
+              <button type="button" onclick="openB2BForm('DISCUSS BUSINESS PARTNERSHIP')" class="bg-navy hover:bg-navyDark text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm transition">
+                DISCUSS BUSINESS PARTNERSHIP
+              </button>
+            </div>
+          </div>
+
+          <div id="b2b-request-form-box" class="mt-6 bg-white rounded-xl p-5 sm:p-6 border border-slate-200">
+            <h3 class="font-heading text-lg font-bold text-navy mb-3">Business Customer-Job Request</h3>
+            <form id="b2b-coverage-form" class="space-y-4" novalidate>
+              <div class="grid sm:grid-cols-3 gap-4">
+                <div>
+                  <label for="b2b-company" class="block text-xs font-semibold text-navy mb-1">Company Name *</label>
+                  <input id="b2b-company" name="company" type="text" required placeholder="Company / Letting / Property Name" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slateBody focus:border-proBlue outline-none" />
+                </div>
+                <div>
+                  <label for="b2b-contact" class="block text-xs font-semibold text-navy mb-1">Contact Name &amp; Email *</label>
+                  <input id="b2b-contact" name="contact" type="text" required placeholder="Name &amp; work email" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slateBody focus:border-proBlue outline-none" />
+                </div>
+                <div>
+                  <label for="b2b-type" class="block text-xs font-semibold text-navy mb-1">Option *</label>
+                  <select id="b2b-type" name="type" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slateBody bg-white focus:border-proBlue outline-none">
+                    <option value="REQUEST AN ENGINEER">REQUEST AN ENGINEER</option>
+                    <option value="DISCUSS BUSINESS PARTNERSHIP">DISCUSS BUSINESS PARTNERSHIP</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid sm:grid-cols-3 gap-4">
+                <div>
+                  <label for="b2b-location" class="block text-xs font-semibold text-navy mb-1">Property Location / Postcode *</label>
+                  <input id="b2b-location" name="location" type="text" required placeholder="e.g. M1 / London E1 / Area" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slateBody focus:border-proBlue outline-none" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label for="b2b-details" class="block text-xs font-semibold text-navy mb-1">Job Details &amp; Requirements *</label>
+                  <input id="b2b-details" name="details" type="text" required placeholder="Work type, qualifications needed, timing, or partnership enquiry..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slateBody focus:border-proBlue outline-none" />
+                </div>
+              </div>
+              <div id="b2b-form-error" class="hidden rounded-xl bg-red-50 border border-red-200 text-red-700 px-4 py-2.5 text-xs font-medium"></div>
+              <button type="submit" data-submit-label="Submit Business Request" class="bg-navy hover:bg-navyDark text-white font-bold px-5 py-2.5 rounded-xl text-sm transition disabled:opacity-60">
+                Submit Business Request
+              </button>
+            </form>
+
+            <div id="b2b-form-success" class="hidden rounded-xl bg-lightBlue border border-navy/30 p-4 mt-3">
+              <p id="b2b-confirmation-text" class="text-sm text-navy font-medium"></p>
+              <p id="b2b-sync-status" class="text-xs font-semibold text-slateBody mt-1.5"></p>
+              <div class="mt-3 flex flex-wrap items-center gap-3">
+                <button type="button" onclick="copyLastSubmissionSummary('b2b')" class="bg-white hover:bg-navy text-navy hover:text-white border border-navy/30 text-xs font-bold px-3 py-1.5 rounded-lg transition">
+                  Copy Summary
+                </button>
+                <a id="b2b-mailto-link" href="mailto:opsfordoperations@gmail.com" class="bg-navy hover:bg-navyDark text-white text-xs font-bold px-3 py-1.5 rounded-lg transition">
+                  Open in Email Client
+                </a>
+                <button type="button" onclick="resetFormState('b2b-coverage-form', 'b2b-form-success')" class="text-xs font-bold uppercase text-proBlue underline ml-auto">
+                  Submit Another Request
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 4: EMAIL MANAGEMENT & ADMIN SUPPORT                              -->
+    <!-- ===================================================================== -->
+    <section id="view-admin-support" class="page-view">
+      <div class="bg-gradient-to-br from-navy via-navy to-proBlue text-white py-14 lg:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-3xl">
+            <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-white text-xs font-bold uppercase tracking-wider mb-3">
+              Service C &bull; Admin Support
+            </span>
+            <h1 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+              Your Admin. Our Responsibility. More Time for Your Work.
+            </h1>
+            <p class="text-slate-100 text-base sm:text-lg mt-4 leading-relaxed">
+              Dedicated administrative and email support for individual engineers and sole traders. We plan your diary based on incoming emails, customer requirements, availability, and agreed standard costings—without requiring you to approve every routine booking individually within agreed scheduling authority.
+            </p>
+            <div class="mt-7 flex flex-wrap gap-4">
+              <button type="button" id="scroll-to-trial-btn" class="bg-white hover:bg-lightBlue text-navy font-extrabold px-6 py-3.5 rounded-xl shadow-md transition text-sm sm:text-base">
+                Start Your 7-Day Free Trial
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-12">
+        <!-- 8 Admin Areas -->
+        <div>
+          <h2 class="font-heading text-2xl font-extrabold text-navy mb-5">Core Administrative Areas (1&ndash;8)</h2>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-card">
+              <div class="text-xs font-extrabold text-proBlue mb-1">01</div>
+              <h3 class="font-bold text-navy text-sm mb-1">Work-Related Email Management</h3>
+              <p class="text-xs text-slateMuted leading-relaxed">Monitoring, sorting, and responding to work emails and customer enquiries.</p>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-card">
+              <div class="text-xs font-extrabold text-proBlue mb-1">02</div>
+              <h3 class="font-bold text-navy text-sm mb-1">Appointment Bookings &amp; Confirmations</h3>
+              <p class="text-xs text-slateMuted leading-relaxed">Booking appointments, sending confirmations, and handling rescheduling.</p>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-card">
+              <div class="text-xs font-extrabold text-proBlue mb-1">03</div>
+              <h3 class="font-bold text-navy text-sm mb-1">Daily Diary &amp; Scheduling</h3>
+              <p class="text-xs text-slateMuted leading-relaxed">Planning your daily diary within agreed scheduling authority and standard costings.</p>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-card">
+              <div class="text-xs font-extrabold text-proBlue mb-1">04</div>
+              <h3 class="font-bold text-navy text-sm mb-1">Customer Updates &amp; Liaison</h3>
+              <p class="text-xs text-slateMuted leading-relaxed">Keeping customers informed and coordinating routine job communications.</p>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-card">
+              <div class="text-xs font-extrabold text-navy mb-1">05</div>
+              <h3 class="font-bold text-navy text-sm mb-1">Job Records &amp; Reports</h3>
+              <p class="text-xs text-slateMuted leading-relaxed">Logging completion records, labour/materials/charges, and job reports.</p>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-card">
+              <div class="text-xs font-extrabold text-navy mb-1">06</div>
+              <h3 class="font-bold text-navy text-sm mb-1">Invoice Preparation &amp; Admin</h3>
+              <p class="text-xs text-slateMuted leading-relaxed">Preparing and issuing invoices as part of the Complete package.</p>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-card">
+              <div class="text-xs font-extrabold text-navy mb-1">07</div>
+              <h3 class="font-bold text-navy text-sm mb-1">Payment Tracking &amp; Follow-Ups</h3>
+              <p class="text-xs text-slateMuted leading-relaxed">Tracking payments and following up on outstanding balances (Complete).</p>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-card">
+              <div class="text-xs font-extrabold text-navy mb-1">08</div>
+              <h3 class="font-bold text-navy text-sm mb-1">Route Planning &amp; Optimisation</h3>
+              <p class="text-xs text-slateMuted leading-relaxed">Planning and optimising daily job routes and schedules (Complete).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Side-by-Side Packages Cards -->
+        <div class="grid lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
+          <!-- BASIC ADMIN SUPPORT -->
+          <div class="bg-white border-2 border-slate-200 rounded-3xl p-7 sm:p-8 shadow-card flex flex-col justify-between">
+            <div>
+              <span class="px-3 py-1 rounded-full bg-lightBlue text-navy text-xs font-extrabold uppercase tracking-wider">
+                Monday to Friday &bull; Up to 8 hrs/weekday
+              </span>
+              <h3 class="font-heading text-2xl font-extrabold text-navy mt-3">BASIC ADMIN SUPPORT</h3>
+              <div class="mt-2 mb-5 flex items-baseline gap-2">
+                <span class="font-heading text-4xl font-extrabold text-proBlue">&pound;250</span>
+                <span class="text-sm font-bold text-slateMuted uppercase tracking-wide">PER MONTH</span>
+              </div>
+
+              <ul class="space-y-2.5 text-sm text-slateBody border-t border-slate-100 pt-5">
+                <li class="flex items-start gap-2.5"><span class="text-proBlue font-bold">&#10003;</span><span>Work-related email management</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-proBlue font-bold">&#10003;</span><span>Customer enquiry handling</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-proBlue font-bold">&#10003;</span><span>Booking and appointment confirmations</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-proBlue font-bold">&#10003;</span><span>Appointment rescheduling</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-proBlue font-bold">&#10003;</span><span>Daily diary and schedule management</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-proBlue font-bold">&#10003;</span><span>Customer communication and updates</span></li>
+              </ul>
+            </div>
+
+            <div class="mt-7 pt-4 border-t border-slate-100">
+              <button type="button" onclick="selectPackageForTrial('BASIC ADMIN SUPPORT – £250 PER MONTH')" class="w-full bg-proBlue hover:bg-proBlueHover text-white font-bold py-3.5 px-6 rounded-xl shadow-sm transition text-sm sm:text-base">
+                Start Your 7-Day Free Trial
+              </button>
+            </div>
+          </div>
+
+          <!-- COMPLETE ADMIN SUPPORT -->
+          <div class="bg-lightBlue/45 border-2 border-navy rounded-3xl p-7 sm:p-8 shadow-cardHover flex flex-col justify-between">
+            <div>
+              <span class="px-3 py-1 rounded-full bg-navy text-white text-xs font-extrabold uppercase tracking-wider">
+                Everything in Basic, PLUS:
+              </span>
+              <h3 class="font-heading text-2xl font-extrabold text-navy mt-3">COMPLETE ADMIN SUPPORT</h3>
+              <div class="mt-2 mb-5 flex items-baseline gap-2">
+                <span class="font-heading text-4xl font-extrabold text-navy">&pound;350</span>
+                <span class="text-sm font-bold text-slateMuted uppercase tracking-wide">PER MONTH</span>
+              </div>
+
+              <ul class="space-y-2.5 text-sm text-slateBody border-t border-slate-200 pt-5">
+                <li class="flex items-start gap-2.5"><span class="text-navy font-bold">&#10003;</span><span>Everything included in Basic</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-navy font-bold">&#10003;</span><span><strong>Invoice preparation and administration</strong></span></li>
+                <li class="flex items-start gap-2.5"><span class="text-navy font-bold">&#10003;</span><span><strong>Payment tracking</strong></span></li>
+                <li class="flex items-start gap-2.5"><span class="text-navy font-bold">&#10003;</span><span><strong>Outstanding payment follow-ups</strong></span></li>
+                <li class="flex items-start gap-2.5"><span class="text-navy font-bold">&#10003;</span><span><strong>Route planning and optimisation</strong></span></li>
+              </ul>
+            </div>
+
+            <div class="mt-7 pt-4 border-t border-slate-200">
+              <button type="button" onclick="selectPackageForTrial('COMPLETE ADMIN SUPPORT – £350 PER MONTH')" class="w-full bg-navy hover:bg-navyDark text-white font-bold py-3.5 px-6 rounded-xl shadow-md transition text-sm sm:text-base">
+                Start Your 7-Day Free Trial
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Terms & Conditions Box -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-card max-w-5xl mx-auto">
+          <h3 class="font-heading text-xl font-extrabold text-navy mb-4">7-Day Free Trial &amp; Service Terms</h3>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm text-slateBody">
+            <div class="bg-lightBlue/50 rounded-xl p-4 border border-slate-200">
+              <div class="font-bold text-navy mb-1">7-Day Free Trial</div>
+              <p class="text-xs text-slateMuted">No payment required to start the trial. Decide not to continue before the trial ends without payment.</p>
+            </div>
+            <div class="bg-lightBlue/50 rounded-xl p-4 border border-slate-200">
+              <div class="font-bold text-navy mb-1">Weekday Hours</div>
+              <p class="text-xs text-slateMuted">Monday to Friday support &mdash; up to 8 hours of support per weekday.</p>
+            </div>
+            <div class="bg-lightBlue/50 rounded-xl p-4 border border-slate-200">
+              <div class="font-bold text-navy mb-1">No Weekend or Phone Support</div>
+              <p class="text-xs text-slateMuted">No weekend support and no telephone support.</p>
+            </div>
+            <div class="bg-lightBlue/50 rounded-xl p-4 border border-slate-200">
+              <div class="font-bold text-navy mb-1">Billing After Trial</div>
+              <p class="text-xs text-slateMuted">Monthly payment in advance after the trial.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Trial Sign-Up Form -->
+        <div id="admin-trial-form-section" class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 shadow-card max-w-4xl mx-auto">
+          <div class="border-b border-slate-100 pb-5 mb-6">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-proBlue">No Payment Required to Start</span>
+            <h2 class="font-heading text-2xl sm:text-3xl font-bold text-navy mt-1">Start Your 7-Day Free Trial</h2>
+            <p class="text-sm text-slateMuted mt-1">
+              Choose Basic (&pound;250/month) or Complete (&pound;350/month) and submit your request to begin your 7-day free trial.
+            </p>
+          </div>
+
+          <form id="admin-trial-form" class="space-y-5" novalidate>
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label for="trial-name" class="block text-sm font-semibold text-navy mb-1.5">Your Name *</label>
+                <input id="trial-name" name="name" type="text" required placeholder="e.g. Mark Evans" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-slateBody focus:border-proBlue focus:ring-2 focus:ring-proBlue/20 outline-none transition" />
+              </div>
+              <div>
+                <label for="trial-business" class="block text-sm font-semibold text-navy mb-1.5">Trading / Business Name *</label>
+                <input id="trial-business" name="business" type="text" required placeholder="e.g. Evans Gas & Plumbing" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-slateBody focus:border-proBlue focus:ring-2 focus:ring-proBlue/20 outline-none transition" />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label for="trial-email" class="block text-sm font-semibold text-navy mb-1.5">Email Address *</label>
+                <input id="trial-email" name="email" type="email" required placeholder="mark@evansgas.co.uk" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-slateBody focus:border-proBlue focus:ring-2 focus:ring-proBlue/20 outline-none transition" />
+              </div>
+              <div>
+                <label for="trial-package" class="block text-sm font-semibold text-navy mb-1.5">Select Package *</label>
+                <select id="trial-package" name="package" required class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-slateBody bg-white focus:border-proBlue focus:ring-2 focus:ring-proBlue/20 outline-none transition">
+                  <option value="BASIC ADMIN SUPPORT – £250 PER MONTH">BASIC ADMIN SUPPORT – &pound;250 PER MONTH</option>
+                  <option value="COMPLETE ADMIN SUPPORT – £350 PER MONTH">COMPLETE ADMIN SUPPORT – &pound;350 PER MONTH</option>
+            <div id="engineer-form-error" class="hidden rounded-xl bg-red-50 border border-red-200 text-red-700 px-4 py-3 text-sm font-medium"></div>
+
+            <button type="submit" data-submit-label="Submit Engineer Network Registration" class="w-full bg-navy hover:bg-navyDark text-white font-bold py-3.5 px-6 rounded-xl shadow-md transition text-base disabled:opacity-60">
+              Submit Engineer Network Registration
+            </button>
+          </form>
+
+          <div id="engineer-form-success" class="hidden mt-6 rounded-2xl bg-lightBlue border border-navy/30 p-6">
+            <div class="flex items-start gap-3.5">
+              <div class="w-9 h-9 rounded-full bg-navy text-white flex items-center justify-center font-bold shrink-0">&#10003;</div>
+              <div class="flex-grow">
+                <h3 class="font-heading font-bold text-navy text-lg">Network Registration Submitted</h3>
+                <p id="engineer-confirmation-text" class="text-sm text-slateBody mt-1 leading-relaxed"></p>
+                <p id="engineer-sync-status" class="text-xs font-semibold text-navy mt-2"></p>
+                <div class="mt-4 flex flex-wrap items-center gap-3">
+                  <button type="button" onclick="copyLastSubmissionSummary('engineer')" class="bg-white hover:bg-navy text-navy hover:text-white border border-navy/30 text-xs font-bold px-3.5 py-2 rounded-lg transition">
+                    Copy Summary
+                  </button>
+                  <a id="engineer-mailto-link" href="mailto:opsfordoperations@gmail.com" class="bg-navy hover:bg-navyDark text-white text-xs font-bold px-3.5 py-2 rounded-lg transition">
+                    Open in Email Client
+                  </a>
+                  <button type="button" onclick="resetFormState('engineer-registration-form', 'engineer-form-success')" class="text-xs font-bold uppercase tracking-wider text-navy hover:text-proBlue underline ml-auto">
+                    Register Another Engineer Profile
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 5: HOW IT WORKS                                                  -->
+    <!-- ===================================================================== -->
+    <section id="view-how-it-works" class="page-view">
+      <div class="bg-navy text-white py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-3xl">
+            <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-sky-200 text-xs font-bold uppercase tracking-wider mb-3">
+              Clear Step-by-Step Processes
+            </span>
+            <h1 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
+              How It Works
+            </h1>
+            <p class="text-slate-200 text-base sm:text-lg mt-4 leading-relaxed">
+              Separate step-by-step workflows for customers, engineers, B2B businesses bringing customer jobs, and our separate email management &amp; admin support service.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-14">
+        <!-- For Customers (5 Steps) -->
+        <div>
+          <h2 class="font-heading text-2xl font-extrabold text-navy mb-5">For Customers (5 Steps)</h2>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-card">
+              <div class="w-8 h-8 rounded-lg bg-proBlue text-white font-extrabold text-sm flex items-center justify-center mb-3">1</div>
+              <p class="text-sm font-medium text-slateBody">Submit a service enquiry.</p>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-card">
+              <div class="w-8 h-8 rounded-lg bg-proBlue text-white font-extrabold text-sm flex items-center justify-center mb-3">2</div>
+              <p class="text-sm font-medium text-slateBody">Opsford reviews the job requirements and location.</p>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-card">
+              <div class="w-8 h-8 rounded-lg bg-proBlue text-white font-extrabold text-sm flex items-center justify-center mb-3">3</div>
+              <p class="text-sm font-medium text-slateBody">We identify a suitable engineer.</p>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-card">
+              <div class="w-8 h-8 rounded-lg bg-proBlue text-white font-extrabold text-sm flex items-center justify-center mb-3">4</div>
+              <p class="text-sm font-medium text-slateBody">We coordinate the arrangement.</p>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-card sm:col-span-2 lg:col-span-1">
+              <div class="w-8 h-8 rounded-lg bg-proBlue text-white font-extrabold text-sm flex items-center justify-center mb-3">5</div>
+              <p class="text-sm font-medium text-slateBody">The engineer attends and carries out the agreed work.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- For Engineers (5 Steps) -->
+        <div>
+          <h2 class="font-heading text-2xl font-extrabold text-navy mb-5">For Engineers (5 Steps)</h2>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-card">
+              <div class="w-8 h-8 rounded-lg bg-navy text-white font-extrabold text-sm flex items-center justify-center mb-3">1</div>
+              <p class="text-sm font-medium text-slateBody">Register interest with Opsford.</p>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-card">
+              <div class="w-8 h-8 rounded-lg bg-navy text-white font-extrabold text-sm flex items-center justify-center mb-3">2</div>
+              <p class="text-sm font-medium text-slateBody">Provide your service areas, qualifications and rates.</p>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-card">
+              <div class="w-8 h-8 rounded-lg bg-navy text-white font-extrabold text-sm flex items-center justify-center mb-3">3</div>
+              <p class="text-sm font-medium text-slateBody">Opsford contacts you when a suitable opportunity arises.</p>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-card">
+              <div class="w-8 h-8 rounded-lg bg-navy text-white font-extrabold text-sm flex items-center justify-center mb-3">4</div>
+              <p class="text-sm font-medium text-slateBody">Agree the job details and rate before acceptance.</p>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-card sm:col-span-2 lg:col-span-1">
+              <div class="w-8 h-8 rounded-lg bg-navy text-white font-extrabold text-sm flex items-center justify-center mb-3">5</div>
+              <p class="text-sm font-medium text-slateBody">Complete the job and provide the required report.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- For B2B Businesses (5 Steps) -->
+        <div class="bg-lightBlue/60 border border-slate-200 rounded-2xl p-6 sm:p-8">
+          <h2 class="font-heading text-xl sm:text-2xl font-extrabold text-navy mb-5">For B2B Businesses &amp; Partners (5 Steps)</h2>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            <div class="bg-white border border-slate-200 rounded-xl p-4">
+              <div class="w-7 h-7 rounded-lg bg-navy text-white font-bold text-xs flex items-center justify-center mb-2">1</div>
+              <p class="text-xs sm:text-sm text-slateBody">Your business receives a customer job or service request.</p>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-xl p-4">
+              <div class="w-7 h-7 rounded-lg bg-navy text-white font-bold text-xs flex items-center justify-center mb-2">2</div>
+              <p class="text-xs sm:text-sm text-slateBody">You send the job details and property location to Opsford.</p>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-xl p-4">
+              <div class="w-7 h-7 rounded-lg bg-navy text-white font-bold text-xs flex items-center justify-center mb-2">3</div>
+              <p class="text-xs sm:text-sm text-slateBody">We look for a suitable engineer from our network.</p>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-xl p-4">
+              <div class="w-7 h-7 rounded-lg bg-navy text-white font-bold text-xs flex items-center justify-center mb-2">4</div>
+              <p class="text-xs sm:text-sm text-slateBody">We confirm the engineer&rsquo;s availability and agree the job arrangements.</p>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-xl p-4 sm:col-span-2 lg:col-span-1">
+              <div class="w-7 h-7 rounded-lg bg-navy text-white font-bold text-xs flex items-center justify-center mb-2">5</div>
+              <p class="text-xs sm:text-sm text-slateBody">The engineer carries out the authorised work for your customer under the agreed arrangement.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- How the Separate Email Management & Admin Support Service Operates -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-card">
+          <h2 class="font-heading text-xl sm:text-2xl font-extrabold text-navy mb-3">How the Separate Email Management &amp; Admin Support Service Works</h2>
+          <p class="text-sm text-slateBody leading-relaxed mb-4">
+            Operating Monday to Friday (up to 8 hours per weekday, with no weekend or telephone support), Opsford manages work emails, customer enquiries, bookings, confirmations, rescheduling, and daily diary planning based on your availability and agreed standard costings—so you do not need to approve every routine booking individually within agreed scheduling authority. Complete (&pound;350/month) adds invoice preparation/administration, payment tracking, outstanding payment follow-ups, and route planning/optimisation on top of Basic (&pound;250/month), starting with a 7-day free trial with no upfront payment.
+          </p>
+          <button type="button" data-nav="admin-support" class="bg-proBlue hover:bg-proBlueHover text-white font-bold px-5 py-2.5 rounded-xl text-sm transition">
+            Explore Admin Support &amp; Start 7-Day Trial &rarr;
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 6: CONTACT US                                                    -->
+    <!-- ===================================================================== -->
+    <section id="view-contact" class="page-view">
+      <div class="bg-navy text-white py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-3xl">
+            <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-sky-200 text-xs font-bold uppercase tracking-wider mb-3">
+              Get in Touch
+            </span>
+            <h1 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
+              Contact Us
+            </h1>
+            <p class="text-slate-200 text-base sm:text-lg mt-4 leading-relaxed">
+              Reach Opsford Operations at <strong class="text-white">opsfordoperations@gmail.com</strong> or select your pathway below.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-12">
+        <!-- Direct Email Bar -->
+        <div class="bg-lightBlue border border-slate-200 rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-card">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-proBlue">Direct Email</span>
+            <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-navy mt-1">opsfordoperations@gmail.com</h2>
+            <p class="text-sm text-slateMuted mt-1">
+              Monday to Friday (up to 8 hours per weekday) &bull; No weekend support &bull; No telephone support.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <button type="button" id="copy-email-btn" class="bg-white hover:bg-navy text-navy hover:text-white border border-navy font-semibold text-sm px-4 py-2.5 rounded-xl transition">
+              Copy Email
+            </button>
+            <a href="mailto:opsfordoperations@gmail.com" class="bg-proBlue hover:bg-proBlueHover text-white font-semibold text-sm px-5 py-2.5 rounded-xl transition">
+              Email opsfordoperations@gmail.com
+            </a>
+          </div>
+        </div>
+        <div id="copy-toast" class="hidden -mt-6 text-sm font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-2.5">
+          Copied <strong>opsfordoperations@gmail.com</strong> to clipboard.
+        </div>
+
+        <!-- Pathway Quick Selectors -->
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-card flex flex-col justify-between">
+            <div>
+              <h3 class="font-heading text-lg font-bold text-navy mb-2">Customers Needing an Engineer</h3>
+              <p class="text-sm text-slateMuted leading-relaxed mb-4">
+                Enquire about boiler breakdowns, plumbing breakdowns, boiler servicing, or CP12 / Gas Safety Certificates.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-nav="find-engineer" class="bg-proBlue hover:bg-proBlueHover text-white font-semibold px-4 py-2.5 rounded-xl text-xs sm:text-sm transition">
+                Go to Find an Engineer
+              </button>
+              <button type="button" onclick="selectContactTopic('Customers needing an engineer')" class="bg-lightBlue hover:bg-slate-200 text-navy font-semibold px-3.5 py-2.5 rounded-xl text-xs sm:text-sm transition">
+                Use Contact Form
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-card flex flex-col justify-between">
+            <div>
+              <h3 class="font-heading text-lg font-bold text-navy mb-2">Engineers Looking for Work</h3>
+              <p class="text-sm text-slateMuted leading-relaxed mb-4">
+                Register interest to join our engineer network with agreed rates before accepting work and zero joining fees.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-nav="join-network" class="bg-navy hover:bg-navyDark text-white font-semibold px-4 py-2.5 rounded-xl text-xs sm:text-sm transition">
+                Go to Engineers Tab
+              </button>
+              <button type="button" onclick="selectContactTopic('Engineers looking for work')" class="bg-lightBlue hover:bg-slate-200 text-navy font-semibold px-3.5 py-2.5 rounded-xl text-xs sm:text-sm transition">
+                Use Contact Form
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-card flex flex-col justify-between">
+            <div>
+              <h3 class="font-heading text-lg font-bold text-navy mb-2">Engineers Interested in Admin Support</h3>
+              <p class="text-sm text-slateMuted leading-relaxed mb-4">
+                Start a 7-day free trial for Basic (&pound;250/mo) or Complete (&pound;350/mo) email and admin support.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-nav="admin-support" data-trial-trigger="true" class="bg-proBlue hover:bg-proBlueHover text-white font-semibold px-4 py-2.5 rounded-xl text-xs sm:text-sm transition">
+                Go to Admin Support
+              </button>
+              <button type="button" onclick="selectContactTopic('Engineers interested in admin support')" class="bg-lightBlue hover:bg-slate-200 text-navy font-semibold px-3.5 py-2.5 rounded-xl text-xs sm:text-sm transition">
+                Use Contact Form
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Direct Contact Form -->
+        <div id="direct-contact-form-box" class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 shadow-card max-w-4xl mx-auto">
+          <h2 class="font-heading text-2xl font-bold text-navy mb-1">Direct Contact Form</h2>
+          <p class="text-sm text-slateMuted mb-6">Send an enquiry directly to Opsford Operations.</p>
+
+          <form id="general-contact-form" class="space-y-5" novalidate>
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label for="gen-name" class="block text-sm font-semibold text-navy mb-1.5">Full Name *</label>
+                <input id="gen-name" name="name" type="text" required placeholder="Your name" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-slateBody focus:border-proBlue focus:ring-2 focus:ring-proBlue/20 outline-none transition" />
+              </div>
+              <div>
+                <label for="gen-email" class="block text-sm font-semibold text-navy mb-1.5">Email Address *</label>
+                <input id="gen-email" name="email" type="email" required placeholder="you@example.co.uk" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-slateBody focus:border-proBlue focus:ring-2 focus:ring-proBlue/20 outline-none transition" />
+              </div>
+            </div>
+
+            <div>
+              <label for="gen-topic" class="block text-sm font-semibold text-navy mb-1.5">Enquiry Type *</label>
+              <select id="gen-topic" name="topic" required class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-slateBody bg-white focus:border-proBlue focus:ring-2 focus:ring-proBlue/20 outline-none transition">
+                <option value="">Select enquiry type...</option>
+                <option value="Customers needing an engineer">Customers needing an engineer</option>
+                <option value="Engineers looking for work">Engineers looking for work</option>
+                <option value="Engineers interested in admin support">Engineers interested in admin support</option>
+            <div id="trial-form-error" class="hidden rounded-xl bg-red-50 border border-red-200 text-red-700 px-4 py-3 text-sm font-medium"></div>
+
+            <button type="submit" data-submit-label="Start Your 7-Day Free Trial" class="w-full bg-proBlue hover:bg-proBlueHover text-white font-bold py-3.5 px-6 rounded-xl shadow-md transition text-base disabled:opacity-60">
+              Start Your 7-Day Free Trial
+            </button>
+          </form>
+
+          <div id="trial-form-success" class="hidden mt-6 rounded-2xl bg-lightBlue border border-proBlue/40 p-6">
+            <div class="flex items-start gap-3.5">
+              <div class="w-9 h-9 rounded-full bg-proBlue text-white flex items-center justify-center font-bold shrink-0">&#10003;</div>
+              <div class="flex-grow">
+                <h3 class="font-heading font-bold text-navy text-lg">7-Day Free Trial Request Received</h3>
+                <p id="trial-confirmation-text" class="text-sm text-slateBody mt-1 leading-relaxed"></p>
+                <p id="trial-sync-status" class="text-xs font-semibold text-navy mt-2"></p>
+                <div class="mt-4 flex flex-wrap items-center gap-3">
+                  <button type="button" onclick="copyLastSubmissionSummary('trial')" class="bg-white hover:bg-navy text-navy hover:text-white border border-navy/30 text-xs font-bold px-3.5 py-2 rounded-lg transition">
+                    Copy Summary
+                  </button>
+                  <a id="trial-mailto-link" href="mailto:opsfordoperations@gmail.com" class="bg-proBlue hover:bg-proBlueHover text-white text-xs font-bold px-3.5 py-2 rounded-lg transition">
+                    Open in Email Client
+                  </a>
+                  <button type="button" onclick="resetFormState('admin-trial-form', 'trial-form-success')" class="text-xs font-bold uppercase tracking-wider text-proBlue hover:text-navy underline ml-auto">
+                    Submit Another Trial Request
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+            <div id="contact-form-error" class="hidden rounded-xl bg-red-50 border border-red-200 text-red-700 px-4 py-3 text-sm font-medium"></div>
+
+            <button type="submit" data-submit-label="Send Message" class="w-full bg-navy hover:bg-navyDark text-white font-bold py-3.5 px-6 rounded-xl shadow-md transition text-base disabled:opacity-60">
+              Send Message
+            </button>
+          </form>
+
+          <div id="contact-form-success" class="hidden mt-6 rounded-2xl bg-lightBlue border border-navy/30 p-6">
+            <div class="flex items-start gap-3.5">
+              <div class="w-9 h-9 rounded-full bg-navy text-white flex items-center justify-center font-bold shrink-0">&#10003;</div>
+              <div class="flex-grow">
+                <h3 class="font-heading font-bold text-navy text-lg">Message Sent</h3>
+                <p id="contact-confirmation-text" class="text-sm text-slateBody mt-1 leading-relaxed"></p>
+                <p id="contact-sync-status" class="text-xs font-semibold text-navy mt-2"></p>
+                <div class="mt-4 flex flex-wrap items-center gap-3">
+                  <button type="button" onclick="copyLastSubmissionSummary('contact')" class="bg-white hover:bg-navy text-navy hover:text-white border border-navy/30 text-xs font-bold px-3.5 py-2 rounded-lg transition">
+                    Copy Summary
+                  </button>
+                  <a id="contact-mailto-link" href="mailto:opsfordoperations@gmail.com" class="bg-navy hover:bg-navyDark text-white text-xs font-bold px-3.5 py-2 rounded-lg transition">
+                    Open in Email Client
+                  </a>
+                  <button type="button" onclick="resetFormState('general-contact-form', 'contact-form-success')" class="text-xs font-bold uppercase tracking-wider text-navy hover:text-proBlue underline ml-auto">
+                    Send Another Message
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Structured UK Footer with Inline SVG Brand Logo -->
+  <footer class="bg-navy text-white border-t border-white/10 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid md:grid-cols-12 gap-8 pb-10 border-b border-white/10">
+        <div class="md:col-span-5 space-y-3">
+          <svg viewBox="0 0 230 56" class="h-12 w-auto" role="img" aria-label="OPSFORD OPERATIONS Footer Logo">
+            <use href="#svg-logo-dark"></use>
+          </svg>
+          <p class="text-sm font-semibold text-sky-200">
+            Connecting Clients. Supporting Engineers. Simplifying Operations.
+          </p>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-md">
+            Gateway between customers, businesses, and independent gas &amp; plumbing engineers, plus dedicated email management and administrative support.
+          </p>
+          <p class="text-xs text-slate-300 pt-1">
+            Email: <a href="mailto:opsfordoperations@gmail.com" class="underline hover:text-white font-semibold">opsfordoperations@gmail.com</a>
+          </p>
+        </div>
+
+        <div class="md:col-span-4">
+          <h4 class="font-heading font-bold text-sm uppercase tracking-wider text-sky-200 mb-3">Navigation</h4>
+          <ul class="grid grid-cols-2 gap-2 text-sm text-slate-200">
+            <li><button type="button" data-nav="home" class="hover:text-white transition text-left">Home</button></li>
+            <li><button type="button" data-nav="find-engineer" class="hover:text-white transition text-left">Find an Engineer</button></li>
+            <li><button type="button" data-nav="join-network" class="hover:text-white transition text-left">Engineers</button></li>
+            <li><button type="button" data-nav="admin-support" class="hover:text-white transition text-left">Admin Support</button></li>
+            <li><button type="button" data-nav="how-it-works" class="hover:text-white transition text-left">How It Works</button></li>
+            <li><button type="button" data-nav="contact" class="hover:text-white transition text-left">Contact Us</button></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-3 space-y-2 text-xs sm:text-sm text-slate-300">
+          <h4 class="font-heading font-bold text-sm uppercase tracking-wider text-sky-200 mb-3">Service Terms</h4>
+          <p>Monday &ndash; Friday (up to 8 hrs/weekday)</p>
+          <p>7-Day Free Trial &bull; No upfront payment</p>
+          <p>No weekend support &bull; No telephone support</p>
+          <p>Monthly payment in advance after trial</p>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-300">
+        <div>&copy; <span id="current-year">2026</span> OPSFORD OPERATIONS. All rights reserved.</div>
+        <div>Connecting Clients. Supporting Engineers. Simplifying Operations.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Navigation & Form Logic -->
+  <script>
+    const VALID_VIEWS = [
+      'home',
+      'find-engineer',
+      'join-network',
+      'admin-support',
+      'how-it-works',
+      'contact'
+    ];
+
+    // Stores formatted lead summaries per form key for Copy Summary & mailto fallback
+    const LAST_SUBMISSIONS = {};
+
+    function copyTextFallback(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+      const helper = document.createElement('textarea');
+      helper.value = text;
+      helper.setAttribute('readonly', '');
+      helper.style.position = 'fixed';
+      helper.style.opacity = '0';
+      document.body.appendChild(helper);
+      helper.select();
+      try {
+        document.execCommand('copy');
+      } catch (err) {}
+      document.body.removeChild(helper);
+    }
+
+    function copyLastSubmissionSummary(key) {
+      const entry = LAST_SUBMISSIONS[key];
+      if (!entry || !entry.summaryText) return;
+      copyTextFallback(entry.summaryText);
+      const statusEl = document.getElementById(`${key}-sync-status`);
+      if (statusEl) {
+        statusEl.textContent = `${entry.baseStatus} — Summary copied to clipboard.`;
+      }
+    }
+
+    function buildMailtoHref(subject, bodyText) {
+      const recipient = (window.OPSFORD_CONFIG && window.OPSFORD_CONFIG.fallbackEmail) || 'opsfordoperations@gmail.com';
+      return `mailto:${encodeURIComponent(recipient)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
+    }
+
+    /**
+     * Sends form payload to window.OPSFORD_CONFIG.formEndpoint when configured.
+     * Uses text/plain + mode: 'no-cors' for Google Apps Script Web Apps so browser CORS preflight
+     * never blocks writing rows to a Google Sheet, or standard JSON fetch when configured otherwise.
+     */
+    async function dispatchFormSubmission(payload) {
+      const cfg = window.OPSFORD_CONFIG || {};
+      const endpoint = (cfg.formEndpoint || '').trim();
+
+      if (!endpoint) {
+        return {
+          delivered: false,
+          statusText: 'Instant confirmation recorded on page. Connect window.OPSFORD_CONFIG.formEndpoint (Google Apps Script Web App URL) to log leads directly to Google Sheets, or use Copy Summary / Open in Email Client.'
+        };
+      }
+
+      const bodyObj = Object.assign({}, payload, {
+        submittedAt: new Date().toISOString(),
+        sourcePage: window.location.href
+      });
+
+      try {
+        if (cfg.transportMode === 'json') {
+          const resp = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(bodyObj)
+          });
+          if (!resp.ok) {
+            throw new Error(`HTTP ${resp.status}`);
+          }
+        } else {
+          // Default Google Apps Script compatible simple POST without preflight OPTIONS block
+          await fetch(endpoint, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(bodyObj)
+          });
+        }
+
+        return {
+          delivered: true,
+          statusText: 'Submitted to your connected endpoint (Google Sheets / webhook) and confirmed on screen.'
+        };
+      } catch (err) {
+        return {
+          delivered: false,
+          statusText: `Endpoint request could not be verified (${err.message}). Use Copy Summary or Open in Email Client to send to ${cfg.fallbackEmail || 'opsfordoperations@gmail.com'}.`
+        };
+      }
+    }
+
+    function setFormSubmitting(form, isSubmitting) {
+      const btn = form.querySelector('button[type="submit"]');
+      if (!btn) return;
+      if (!btn.dataset.defaultLabel) {
+        btn.dataset.defaultLabel = btn.getAttribute('data-submit-label') || btn.textContent.trim();
+      }
+      btn.disabled = isSubmitting;
+      btn.textContent = isSubmitting ? 'Submitting...' : btn.dataset.defaultLabel;
+    }
+
+    function scrollToSection(elementId) {
+      setTimeout(() => {
+        const el = document.getElementById(elementId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 80);
+    }
+
+    function navigateTo(viewName, options = {}) {
+      const targetView = VALID_VIEWS.includes(viewName) ? viewName : 'home';
+
+      document.querySelectorAll('.page-view').forEach((sec) => {
+        sec.classList.remove('active');
+      });
+      const activeSection = document.getElementById(`view-${targetView}`);
+      if (activeSection) {
+        activeSection.classList.add('active');
+      }
+
+      document.querySelectorAll('.nav-link').forEach((btn) => {
+        const isCurrent = btn.getAttribute('data-nav') === targetView;
+        btn.classList.toggle('bg-lightBlue', isCurrent);
+        btn.classList.toggle('text-navy', isCurrent);
+        btn.classList.toggle('font-bold', isCurrent);
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach((btn) => {
+        const isCurrent = btn.getAttribute('data-nav') === targetView;
+        btn.classList.toggle('bg-lightBlue', isCurrent);
+        btn.classList.toggle('font-bold', isCurrent);
+      });
+
+      closeMobileMenu();
+
+      if (window.location.hash !== `#${targetView}`) {
+        history.pushState(null, '', `#${targetView}`);
+      }
+
+      if (options.scrollToTrial) {
+        scrollToSection('admin-trial-form-section');
+      } else if (options.scrollToB2BForm) {
+        scrollToSection('b2b-request-form-box');
+      } else if (options.scrollToB2B) {
+        scrollToSection('b2b-job-coverage-section');
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function closeMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const hamIcon = document.getElementById('hamburger-icon');
+      const closeIcon = document.getElementById('close-icon');
+      const btn = document.getElementById('mobile-menu-btn');
+      if (menu) menu.classList.add('hidden');
+      if (hamIcon) hamIcon.classList.remove('hidden');
+      if (closeIcon) closeIcon.classList.add('hidden');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const hamIcon = document.getElementById('hamburger-icon');
+      const closeIcon = document.getElementById('close-icon');
+      const btn = document.getElementById('mobile-menu-btn');
+      if (!menu) return;
+      const isHidden = menu.classList.contains('hidden');
+      if (isHidden) {
+        menu.classList.remove('hidden');
+        hamIcon.classList.add('hidden');
+        closeIcon.classList.remove('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+      } else {
+        closeMobileMenu();
+      }
+    }
+
+    function selectPackageForTrial(pkgValue) {
+      navigateTo('admin-support', { scrollToTrial: true });
+      const selectEl = document.getElementById('trial-package');
+      if (selectEl) {
+        selectEl.value = pkgValue;
+      }
+    }
+
+    function openB2BForm(requestType) {
+      navigateTo('find-engineer', { scrollToB2BForm: true });
+      const typeSelect = document.getElementById('b2b-type');
+      if (typeSelect && requestType) {
+        typeSelect.value = requestType;
+      }
+    }
+
+    function selectContactTopic(topicValue) {
+      const topicEl = document.getElementById('gen-topic');
+      if (topicEl) {
+        topicEl.value = topicValue;
+      }
+      scrollToSection('direct-contact-form-box');
+    }
+
+    function resetFormState(formId, successId) {
+      const form = document.getElementById(formId);
+      const success = document.getElementById(successId);
+      if (form) {
+        form.reset();
+        setFormSubmitting(form, false);
+        form.classList.remove('hidden');
+      }
+      if (success) {
+        success.classList.add('hidden');
+      }
+    }
+
+    function validateRequiredFields(form, errorEl) {
+      const requiredFields = form.querySelectorAll('[required]');
+      for (const field of requiredFields) {
+        if (!field.value || !field.value.trim()) {
+          errorEl.textContent = 'Please complete all required fields marked with * before submitting.';
+          errorEl.classList.remove('hidden');
+          field.focus();
+          return false;
+        }
+        if (field.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field.value.trim())) {
+          errorEl.textContent = 'Please enter a valid email address.';
+          errorEl.classList.remove('hidden');
+          field.focus();
+          return false;
+        }
+      }
+      errorEl.classList.add('hidden');
+      return true;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const yearEl = document.getElementById('current-year');
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+
+      document.querySelectorAll('[data-nav]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const dest = el.getAttribute('data-nav');
+          const scrollToTrial = el.getAttribute('data-trial-trigger') === 'true';
+          const scrollToB2B = el.getAttribute('data-b2b-trigger') === 'true';
+          const b2bRequest = el.getAttribute('data-b2b-request') === 'true';
+          const b2bPartner = el.getAttribute('data-b2b-partner') === 'true';
+
+          if (b2bRequest) {
+            openB2BForm('REQUEST AN ENGINEER');
+            return;
+          }
+          if (b2bPartner) {
+            openB2BForm('DISCUSS BUSINESS PARTNERSHIP');
+            return;
+          }
+          navigateTo(dest, { scrollToTrial, scrollToB2B });
+        });
+      });
+
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      if (mobileBtn) {
+        mobileBtn.addEventListener('click', toggleMobileMenu);
+      }
+
+      const scrollTrialBtn = document.getElementById('scroll-to-trial-btn');
+      if (scrollTrialBtn) {
+        scrollTrialBtn.addEventListener('click', () => scrollToSection('admin-trial-form-section'));
+      }
+
+      const copyBtn = document.getElementById('copy-email-btn');
+      const copyToast = document.getElementById('copy-toast');
+      if (copyBtn && copyToast) {
+        copyBtn.addEventListener('click', () => {
+          const emailStr = 'opsfordoperations@gmail.com';
+          copyTextFallback(emailStr);
+          copyToast.classList.remove('hidden');
+          setTimeout(() => copyToast.classList.add('hidden'), 4000);
+        });
+      }
+
+      // 1. Customer Enquiry Form
+      const custForm = document.getElementById('customer-enquiry-form');
+      if (custForm) {
+        custForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const errEl = document.getElementById('customer-form-error');
+          if (!validateRequiredFields(custForm, errEl)) return;
+
+          setFormSubmitting(custForm, true);
+
+          const payload = {
+            formType: 'Customer Service Enquiry',
+            name: document.getElementById('cust-name').value.trim(),
+            phone: document.getElementById('cust-phone').value.trim(),
+            email: document.getElementById('cust-email').value.trim(),
+            postcode: document.getElementById('cust-postcode').value.trim(),
+            service: document.getElementById('cust-service').value,
+            details: document.getElementById('cust-details').value.trim()
+          };
+
+          const summaryText = [
+            'OPSFORD OPERATIONS — CUSTOMER SERVICE ENQUIRY',
+            `Name: ${payload.name}`,
+            `Phone: ${payload.phone}`,
+            `Email: ${payload.email}`,
+            `Location / Postcode: ${payload.postcode}`,
+            `Service Required: ${payload.service}`,
+            `Details: ${payload.details}`
+          ].join('\n');
+
+          const syncResult = await dispatchFormSubmission(payload);
+          LAST_SUBMISSIONS.customer = { summaryText, baseStatus: syncResult.statusText };
+
+          setFormSubmitting(custForm, false);
+          custForm.classList.add('hidden');
+          document.getElementById('customer-confirmation-text').textContent =
+            `Thank you, ${payload.name}. Your enquiry for "${payload.service}" in ${payload.postcode} has been received. Opsford Operations will review the job requirements, location, engineer qualifications, and availability to connect you with a suitable engineer.`;
+          document.getElementById('customer-sync-status').textContent = syncResult.statusText;
+          document.getElementById('customer-mailto-link').href = buildMailtoHref(
+            `Customer Enquiry: ${payload.service} (${payload.postcode})`,
+            summaryText
+          );
+          document.getElementById('customer-form-success').classList.remove('hidden');
+        });
+      }
+
+      // 2. B2B Customer Job / Partnership Form
+      const b2bForm = document.getElementById('b2b-coverage-form');
+      if (b2bForm) {
+        b2bForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const errEl = document.getElementById('b2b-form-error');
+          if (!validateRequiredFields(b2bForm, errEl)) return;
+
+          setFormSubmitting(b2bForm, true);
+
+          const payload = {
+            formType: 'B2B Customer Job / Partnership',
+            company: document.getElementById('b2b-company').value.trim(),
+            contact: document.getElementById('b2b-contact').value.trim(),
+            requestOption: document.getElementById('b2b-type').value,
+            location: document.getElementById('b2b-location').value.trim(),
+            details: document.getElementById('b2b-details').value.trim()
+          };
+
+          const summaryText = [
+            'OPSFORD OPERATIONS — B2B CUSTOMER JOB / PARTNERSHIP',
+            `Company: ${payload.company}`,
+            `Contact: ${payload.contact}`,
+            `Option: ${payload.requestOption}`,
+            `Location / Postcode: ${payload.location}`,
+            `Details: ${payload.details}`
+          ].join('\n');
+
+          const syncResult = await dispatchFormSubmission(payload);
+          LAST_SUBMISSIONS.b2b = { summaryText, baseStatus: syncResult.statusText };
+
+          setFormSubmitting(b2bForm, false);
+          b2bForm.classList.add('hidden');
+          document.getElementById('b2b-confirmation-text').textContent =
+            `Thank you (${payload.company}). Your "${payload.requestOption}" request for ${payload.location} has been logged for review against our engineer network.`;
+          document.getElementById('b2b-sync-status').textContent = syncResult.statusText;
+          document.getElementById('b2b-mailto-link').href = buildMailtoHref(
+            `B2B ${payload.requestOption}: ${payload.company} (${payload.location})`,
+            summaryText
+          );
+          document.getElementById('b2b-form-success').classList.remove('hidden');
+        });
+      }
+
+      // 3. Engineer Network Registration Form (All 11 Fields)
+      const engForm = document.getElementById('engineer-registration-form');
+      if (engForm) {
+        engForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const errEl = document.getElementById('engineer-form-error');
+          if (!validateRequiredFields(engForm, errEl)) return;
+
+          const checkedServices = Array.from(engForm.querySelectorAll('input[name="serviceOpt"]:checked')).map((cb) => cb.value);
+          const otherService = document.getElementById('eng-services-other').value.trim();
+          if (otherService) checkedServices.push(otherService);
+
+          if (checkedServices.length === 0) {
+            errEl.textContent = 'Please select at least one service offered (or enter other gas/plumbing services).';
+            errEl.classList.remove('hidden');
+            return;
+          }
+
+          setFormSubmitting(engForm, true);
+
+          const payload = {
+            formType: 'Engineer Network Registration',
+            fullName: document.getElementById('eng-fullname').value.trim(),
+            businessName: document.getElementById('eng-business').value.trim(),
+            email: document.getElementById('eng-email').value.trim(),
+            phone: document.getElementById('eng-phone').value.trim(),
+            coverage: document.getElementById('eng-coverage').value.trim(),
+            gasSafe: document.getElementById('eng-gassafe').value.trim(),
+            qualifications: document.getElementById('eng-qualifications').value.trim(),
+            servicesOffered: checkedServices.join('; '),
+            rates: document.getElementById('eng-rates').value.trim(),
+            availability: document.getElementById('eng-availability').value.trim(),
+            insuranceStatus: document.getElementById('eng-insurance').value,
+            notes: document.getElementById('eng-notes').value.trim()
+          };
+
+          const summaryText = [
+            'OPSFORD OPERATIONS — ENGINEER NETWORK REGISTRATION',
+            `Full Name: ${payload.fullName}`,
+            `Business Name: ${payload.businessName}`,
+            `Email: ${payload.email}`,
+            `Phone: ${payload.phone}`,
+            `Location & Postcode Coverage: ${payload.coverage}`,
+            `Gas Safe Status & Number: ${payload.gasSafe}`,
+            `Plumbing Qualifications: ${payload.qualifications}`,
+            `Services Offered: ${payload.servicesOffered}`,
+            `Rates: ${payload.rates}`,
+            `Availability: ${payload.availability}`,
+            `Public Liability Insurance: ${payload.insuranceStatus}`,
+            `Notes: ${payload.notes || 'None'}`
+          ].join('\n');
+
+          const syncResult = await dispatchFormSubmission(payload);
+          LAST_SUBMISSIONS.engineer = { summaryText, baseStatus: syncResult.statusText };
+
+          setFormSubmitting(engForm, false);
+          engForm.classList.add('hidden');
+          document.getElementById('engineer-confirmation-text').textContent =
+            `Thank you, ${payload.fullName} (${payload.businessName}). Your network registration for ${payload.coverage} (${payload.servicesOffered}; rates: ${payload.rates}) has been recorded with no joining fees. We will contact you when suitable opportunities arise so you can agree job details and rates before acceptance.`;
+          document.getElementById('engineer-sync-status').textContent = syncResult.statusText;
+          document.getElementById('engineer-mailto-link').href = buildMailtoHref(
+            `Engineer Network Registration: ${payload.fullName} (${payload.businessName})`,
+            summaryText
+          );
+          document.getElementById('engineer-form-success').classList.remove('hidden');
+        });
+      }
+
+      // 4. Admin Support 7-Day Free Trial Form
+      const trialForm = document.getElementById('admin-trial-form');
+      if (trialForm) {
+        trialForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const errEl = document.getElementById('trial-form-error');
+          if (!validateRequiredFields(trialForm, errEl)) return;
+
+          setFormSubmitting(trialForm, true);
+
+          const payload = {
+            formType: 'Admin Support 7-Day Free Trial',
+            name: document.getElementById('trial-name').value.trim(),
+            business: document.getElementById('trial-business').value.trim(),
+            email: document.getElementById('trial-email').value.trim(),
+            packageSelected: document.getElementById('trial-package').value,
+            notes: document.getElementById('trial-notes').value.trim()
+          };
+
+          const summaryText = [
+            'OPSFORD OPERATIONS — 7-DAY FREE TRIAL REQUEST',
+            `Name: ${payload.name}`,
+            `Business Name: ${payload.business}`,
+            `Email: ${payload.email}`,
+            `Package: ${payload.packageSelected}`,
+            `Scheduling Authority & Notes: ${payload.notes || 'None'}`
+          ].join('\n');
+
+          const syncResult = await dispatchFormSubmission(payload);
+          LAST_SUBMISSIONS.trial = { summaryText, baseStatus: syncResult.statusText };
+
+          setFormSubmitting(trialForm, false);
+          trialForm.classList.add('hidden');
+          document.getElementById('trial-confirmation-text').textContent =
+            `Thank you, ${payload.name} (${payload.business}). Your 7-day free trial request for ${payload.packageSelected} has been logged with no upfront payment required to start.`;
+          document.getElementById('trial-sync-status').textContent = syncResult.statusText;
+          document.getElementById('trial-mailto-link').href = buildMailtoHref(
+            `7-Day Free Trial Request: ${payload.business} (${payload.packageSelected})`,
+            summaryText
+          );
+          document.getElementById('trial-form-success').classList.remove('hidden');
+        });
+      }
+
+      // 5. General Contact Form
+      const genForm = document.getElementById('general-contact-form');
+      if (genForm) {
+        genForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const errEl = document.getElementById('contact-form-error');
+          if (!validateRequiredFields(genForm, errEl)) return;
+
+          setFormSubmitting(genForm, true);
+
+          const payload = {
+            formType: 'General Contact',
+            name: document.getElementById('gen-name').value.trim(),
+            email: document.getElementById('gen-email').value.trim(),
+            topic: document.getElementById('gen-topic').value,
+            message: document.getElementById('gen-message').value.trim()
+          };
+
+          const summaryText = [
+            'OPSFORD OPERATIONS — GENERAL CONTACT',
+            `Name: ${payload.name}`,
+            `Email: ${payload.email}`,
+            `Enquiry Type: ${payload.topic}`,
+            `Message: ${payload.message}`
+          ].join('\n');
+
+          const syncResult = await dispatchFormSubmission(payload);
+          LAST_SUBMISSIONS.contact = { summaryText, baseStatus: syncResult.statusText };
+
+          setFormSubmitting(genForm, false);
+          genForm.classList.add('hidden');
+          document.getElementById('contact-confirmation-text').textContent =
+            `Thank you, ${payload.name}. Your message regarding "${payload.topic}" has been prepared for Opsford Operations (opsfordoperations@gmail.com).`;
+          document.getElementById('contact-sync-status').textContent = syncResult.statusText;
+          document.getElementById('contact-mailto-link').href = buildMailtoHref(
+            `Opsford Enquiry (${payload.topic}) — ${payload.name}`,
+            summaryText
+          );
+          document.getElementById('contact-form-success').classList.remove('hidden');
+        });
+      }
+
+      const initialHash = window.location.hash.replace('#', '');
+      if (VALID_VIEWS.includes(initialHash)) {
+        navigateTo(initialHash);
+      } else {
+        navigateTo('home');
+      }
+
+      window.addEventListener('hashchange', () => {
+        const hashView = window.location.hash.replace('#', '');
+        if (VALID_VIEWS.includes(hashView)) {
+          navigateTo(hashView);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
